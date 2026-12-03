@@ -1,0 +1,7 @@
+# Generated, vendored or hand-laid-out files.
+node_modules/
+web/dist/
+coverage/
+yarn.lock
+*.md
+tests/fixtures/

@@ -1,0 +1,314 @@
+@import '@xterm/xterm/css/xterm.css' layer(base);
+
+/* Scan web/ (index.html and src/) for classes; web/dist is gitignored, so skipped. */
+@import 'tailwindcss' source('..');
+@import './palette-v3.css';
+
+@theme {
+  /* Terminals sit on the workspace colour (Deep Graphite, below) in both themes. */
+  --color-terminal-bg: #0d1117;
+  --color-terminal-fg: #e6edf3;
+  --color-terminal-selection: #264f78;
+  --color-terminal-cursor: #aeafad;
+
+  /* Side panels (left sidebar and right drawer); Deep Graphite in dark. */
+  --color-sidebar-bg: #11161e;
+  --color-sidebar-hover: #222d3b;
+  --color-sidebar-active: #142b42;
+  --color-sidebar-border: #263140;
+
+  /* The header and the right panel; Deep Graphite's drawer colour in dark, white in light. */
+  --color-surface: #11161e;
+  /* Small highlights (the empty terminal's sparkle). */
+  --color-accent: #22c3d6;
+
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+}
+
+/*
+  Tailwind 3 defaults that Tailwind 4 changed, kept so the UI looks and feels
+  the same: borders default to gray-200 (v4: currentcolor), buttons show a
+  pointer (v4: default cursor), placeholders are gray-400 (v4: 50% of the
+  text colour).
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-gray-400);
+  }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+/*
+  Themes (Settings tab). Dark is the "Deep Graphite" palette (block below). Light remaps the colour
+  variables every utility reads, so components need no light: variants.
+  Terminals (xterm and the terminal-* tokens) stay dark in both themes: the
+  agent CLIs draw their screens for a dark background.
+*/
+:root {
+  color-scheme: dark;
+  --scrollbar-track: #1e1e1e;
+  --scrollbar-thumb: #424242;
+  --scrollbar-thumb-hover: #4e4e4e;
+  --scrollbar-thin-thumb: #374151;
+  --scrollbar-thin-thumb-hover: #4b5563;
+}
+
+/*
+  Deep Graphite, the dark palette:
+    workspace #0d1117 (gray-900)      sidebar and drawer #11161e (sidebar-bg, surface)
+    cards #171e28 (gray-800)          borders #263140 (gray-700)
+    hover #222d3b (sidebar-hover)     active selection #142b42 (sidebar-active)
+    accent #3b9eff (blue-500)         active agent #34d399 (emerald-400)
+    text: primary #e6edf3 (gray-100), secondary #94a3b8 (gray-400), muted #718096 (gray-500)
+  The other gray steps are blended between these. Light (below) overrides all of it.
+*/
+:root:not([data-theme='light']) {
+  --scrollbar-track: #0d1117;
+  --scrollbar-thumb: #263140;
+  --scrollbar-thumb-hover: #34425a;
+  --scrollbar-thin-thumb: #263140;
+  --scrollbar-thin-thumb-hover: #34425a;
+
+  --color-gray-50: #f5f8fb;
+  --color-gray-100: #e6edf3;
+  --color-gray-200: #cfd8e3;
+  --color-gray-300: #b3c0cf;
+  --color-gray-400: #94a3b8;
+  --color-gray-500: #718096;
+  --color-gray-600: #34425a;
+  --color-gray-700: #263140;
+  --color-gray-800: #171e28;
+  --color-gray-900: #0d1117;
+  --color-gray-950: #090c10;
+
+  --color-blue-400: #62b1ff;
+  --color-blue-500: #3b9eff;
+  --color-blue-600: #1f86ee;
+  --color-emerald-400: #34d399;
+}
+
+:root[data-theme='light'] {
+  /*
+    The light palette:
+      background #f7f9fc (gray-900)   surface #ffffff (surface, gray-950)   sidebar #eef4fa
+      card #ffffff (gray-800)         border #d7e3f0 (gray-700)
+      primary #2f80ed (blue-600)      secondary #5aa9ff                     accent #13b5c8
+      success #22c55e                 warning #f59e0b
+      text: primary #102033 (gray-100), secondary #5b6b7f (gray-400)
+  */
+  color-scheme: light;
+  --scrollbar-track: #f7f9fc;
+  --scrollbar-thumb: #c3d2e3;
+  --scrollbar-thumb-hover: #a7bbd1;
+  --scrollbar-thin-thumb: #d7e3f0;
+  --scrollbar-thin-thumb-hover: #a7bbd1;
+
+  --color-sidebar-bg: #eef4fa;
+  --color-sidebar-hover: #e3ecf6;
+  --color-sidebar-active: #dbe9fb;
+  --color-sidebar-border: #d7e3f0;
+  --color-surface: #ffffff;
+  --color-accent: #13b5c8;
+
+  /* Gray, light: page, raised surfaces and borders go light; text goes dark. */
+  --color-gray-950: #ffffff;
+  --color-gray-900: #f7f9fc;
+  --color-gray-800: #ffffff;
+  --color-gray-700: #d7e3f0;
+  --color-gray-600: #c3d2e3;
+  --color-gray-500: #7d8b9c;
+  --color-gray-400: #5b6b7f;
+  --color-gray-300: #3b4b5f;
+  --color-gray-200: #22344a;
+  --color-gray-100: #102033;
+  --color-gray-50: #0a1624;
+  /* Hues, light: text shades (300/400) darken, tints (800/900) lighten; 500-700 (fills with white text, borders) stay, except the primary blue and success green. */
+  --color-amber-300: #b45309;
+  --color-amber-400: #d97706;
+  --color-amber-800: #fde68a;
+  --color-amber-900: #fef3c7;
+  --color-blue-300: #2366c4;
+  --color-blue-400: #2f80ed;
+  --color-blue-500: #2a74d9; /* underline, unread dot, primary hover */
+  --color-blue-600: #2f80ed; /* primary */
+  --color-blue-800: #bfdbfe;
+  --color-blue-900: #dbeafe;
+  --color-cyan-300: #0e7490;
+  --color-cyan-400: #0891b2;
+  --color-cyan-800: #a5f3fc;
+  --color-cyan-900: #cffafe;
+  --color-emerald-300: #047857;
+  --color-emerald-400: #059669;
+  --color-emerald-500: #22c55e; /* success fills */
+  --color-emerald-600: #22c55e;
+  --color-emerald-800: #a7f3d0;
+  --color-emerald-900: #d1fae5;
+  --color-fuchsia-300: #a21caf;
+  --color-fuchsia-400: #c026d3;
+  --color-fuchsia-800: #f5d0fe;
+  --color-fuchsia-900: #fae8ff;
+  --color-lime-300: #4d7c0f;
+  --color-lime-400: #65a30d;
+  --color-lime-800: #d9f99d;
+  --color-lime-900: #ecfccb;
+  --color-red-300: #b91c1c;
+  --color-red-400: #dc2626;
+  --color-red-800: #fecaca;
+  --color-red-900: #fee2e2;
+  --color-rose-300: #be123c;
+  --color-rose-400: #e11d48;
+  --color-rose-800: #fecdd3;
+  --color-rose-900: #ffe4e6;
+  --color-violet-300: #6d28d9;
+  --color-violet-400: #7c3aed;
+  --color-violet-800: #ddd6fe;
+  --color-violet-900: #ede9fe;
+  --color-yellow-300: #a16207;
+  --color-yellow-400: #ca8a04;
+  --color-yellow-800: #fef08a;
+  --color-yellow-900: #fef9c3;
+  --color-zinc-300: #3f3f46;
+  --color-zinc-400: #52525b;
+  --color-zinc-800: #e4e4e7;
+  --color-zinc-900: #f4f4f5;
+}
+
+body {
+  @apply bg-gray-900 text-gray-100;
+  font-family: var(--font-sans);
+  overscroll-behavior: none;
+}
+
+/* Custom scrollbar for terminal and sidebar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 5px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* xterm.js container styles */
+.xterm {
+  height: 100%;
+  width: 100%;
+  padding: 10px;
+  /* Prevent browser native text selection on ALL terminal DOM elements.
+     xterm.js selection is canvas-based and works independently of user-select.
+     Without this, during the first mount (uncached module imports), the browser
+     can paint the terminal DOM before WebGL loads, allowing native selection
+     (yellow highlights) on viewport/accessibility elements during the gap. */
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+.xterm .xterm-viewport {
+  /* xterm.css paints it black; it shows below the last full row. */
+  background-color: var(--color-terminal-bg) !important;
+  overflow-y: scroll !important;
+  scrollbar-width: thin;
+  scrollbar-color: #263140 #0d1117;
+}
+
+/* Custom scrollbar for xterm viewport */
+.xterm .xterm-viewport::-webkit-scrollbar {
+  width: 10px;
+}
+
+.xterm .xterm-viewport::-webkit-scrollbar-track {
+  background: #0d1117;
+}
+
+.xterm .xterm-viewport::-webkit-scrollbar-thumb {
+  background: #263140;
+  border-radius: 5px;
+}
+
+.xterm .xterm-viewport::-webkit-scrollbar-thumb:hover {
+  background: #34425a;
+}
+
+/* xterm.js selection styling */
+.xterm-screen {
+  cursor: text;
+}
+
+/* Neutralize xterm accessibility tree to prevent browser native text selection (yellow highlights).
+   Using pointer-events:none + opacity:0 instead of display:none so xterm.js's internal DOM
+   structure remains intact. display:none causes xterm.js to lose track of its elements and
+   breaks the canvas-based selection system on subsequent writes. */
+.xterm .xterm-accessibility,
+.xterm .xterm-accessibility-tree {
+  pointer-events: none !important;
+  opacity: 0 !important;
+  position: absolute !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  height: 1px !important;
+  width: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Thin scrollbar for panels */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thin-thumb);
+  border-radius: 3px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thin-thumb-hover);
+}
+
+/* Toast slide-in */
+@keyframes toast-enter {
+  from {
+    opacity: 0;
+    transform: translateX(100px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+.toast-enter {
+  animation: toast-enter 200ms ease-out;
+}

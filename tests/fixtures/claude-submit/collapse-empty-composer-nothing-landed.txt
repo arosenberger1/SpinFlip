@@ -1,0 +1,40 @@
+
+ ▐▛███▜▌   Claude Code v2.1.215
+▝▜█████▛▘  Opus 4.8 (1M context) · Claude Max
+  ▘▘ ▝▝    /workspace/sf435
+
+ ⚠ 1 MCP server needs authentication · run /mcp
+
+ ▎ Fable 5 is now a standard part of your Max plan
+ ▎ You can use up to 50% of your weekly usage limit on Fable 5. If you hit your limit, you can continue on Fable 5 with
+ ▎ usage credits. Fable 5 draws down usage faster than Opus 4.8. Run /model and select Fable to use it. Learn more:
+ ▎ https://support.claude.com/en/articles/15424964-claude-fable-5-promotional-access
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                                                                       ● high · /effort
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  agent@example.local | 3 unread
+  Opus 4.8 (1M context) | ctx 0% | $0.00
+  ⏸ manual mode on · ← for agents

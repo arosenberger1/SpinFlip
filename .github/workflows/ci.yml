@@ -1,0 +1,164 @@
+# Build, test and check on every push and pull request. No secrets needed.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 26
+          cache: yarn
+
+      # tmux runs the lifecycle, terminal and CLI integration tests (they are
+      # skipped without it); build tools compile node-pty.
+      - name: Install tmux and build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends tmux build-essential python3
+          tmux -V
+
+      - run: yarn install --frozen-lockfile
+      # No high or critical advisory in the packages the server runs on,
+      # nor in the build and test tools.
+      - run: yarn audit:runtime
+      - run: yarn audit:all
+      - run: yarn build
+      - run: yarn test
+      # The end-to-end acceptance run (scripts/acceptance.ts) against a real server (fake provider).
+      - run: yarn acceptance
+
+  # Formatting and lint: Prettier, ESLint on the TypeScript and
+  # JavaScript, and shellcheck on the shell scripts (preinstalled on the runners).
+  lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 26
+          cache: yarn
+
+      - run: yarn install --frozen-lockfile
+      - run: yarn format:check
+      - run: yarn lint
+      - run: shellcheck --version && yarn lint:sh
+
+  # Private data and secrets. The leak scan's denylist of private names
+  # comes from the LEAK_DENYLIST secret and is never committed; without it the
+  # generic checks still run. gitleaks scans the whole history for tokens and keys.
+  leaks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GITLEAKS_VERSION: 8.30.1
+      GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Leak scan
+        env:
+          LEAK_DENYLIST: ${{ secrets.LEAK_DENYLIST }}
+        run: bash scripts/ci/leak-scan.sh
+
+      - name: Install gitleaks (pinned, checksum-verified)
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSLo gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf gitleaks.tar.gz gitleaks
+          ./gitleaks version
+
+      # --verbose lists each finding (rule, file, line, commit); --redact hides the secret itself.
+      - name: gitleaks (whole history, findings redacted)
+        run: |
+          "$RUNNER_TEMP/gitleaks" git --redact --verbose --no-banner --exit-code 1 .
+
+  # The browser checks of the UI (scripts/ui-checks), in headless Chrome.
+  ui-checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 26
+          cache: yarn
+
+      - name: Install tmux and build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends tmux build-essential python3
+          tmux -V
+          google-chrome --version
+
+      # Ubuntu 24.04 blocks the unprivileged user namespaces Chrome's sandbox uses.
+      - name: Allow Chrome's sandbox
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
+      - run: yarn install --frozen-lockfile
+      - run: yarn build
+      - run: yarn check:ui
+        env:
+          SF_UI_OUT: ${{ runner.temp }}/ui-checks
+
+      - name: Keep the screenshots and server logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-checks
+          path: ${{ runner.temp }}/ui-checks
+          retention-days: 7
+
+  # The installer on a clean Ubuntu: a bare ubuntu:24.04 container and a
+  # normal user, following the commands install.sh itself prints.
+  install:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    container: ubuntu:24.04
+    steps:
+      - name: Base tools (a fresh Ubuntu plus curl and git, to clone)
+        run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ca-certificates curl git
+
+      - uses: actions/checkout@v5
+
+      - name: A normal user with its own copy of the checkout
+        run: |
+          useradd -m tester
+          cp -a "$GITHUB_WORKSPACE" /home/tester/SpinFlip
+          chown -R tester:tester /home/tester/SpinFlip
+
+      - name: Without its requirements, install.sh says what to install
+        run: runuser -u tester -- env HOME=/home/tester bash /home/tester/SpinFlip/scripts/ci/test-install.sh missing
+
+      # The commands install.sh printed in the previous step (as root here, so no sudo).
+      - name: Install the requirements
+        run: |
+          curl -fsSL https://deb.nodesource.com/setup_26.x | bash -
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends nodejs tmux build-essential python3
+          npm install -g yarn
+          node -v && yarn -v && tmux -V
+
+      - name: Install, run and sign in
+        run: runuser -u tester -- env HOME=/home/tester PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin bash /home/tester/SpinFlip/scripts/ci/test-install.sh full

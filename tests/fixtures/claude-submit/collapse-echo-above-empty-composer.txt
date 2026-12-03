@@ -1,0 +1,40 @@
+  Filler 031: capture fixture line, no action required.
+  Filler 032: capture fixture line, no action required.
+  Filler 033: capture fixture line, no action required.
+  Filler 034: capture fixture line, no action required.
+  Filler 035: capture fixture line, no action required.
+  Filler 036: capture fixture line, no action required.
+  Filler 037: capture fixture line, no action required.
+  Filler 038: capture fixture line, no action required.
+  Filler 039: capture fixture line, no action required.
+  Filler 040: capture fixture line, no action required.
+  Filler 041: capture fixture line, no action required.
+  Filler 042: capture fixture line, no action required.
+  Filler 043: capture fixture line, no action required.
+  Filler 044: capture fixture line, no action required.
+  Filler 045: capture fixture line, no action required.
+  Filler 046: capture fixture line, no action required.
+  Filler 047: capture fixture line, no action required.
+  Filler 048: capture fixture line, no action required.
+  Filler 049: capture fixture line, no action required.
+  Filler 050: capture fixture line, no action required.
+  Filler 051: capture fixture line, no action required.
+  Filler 052: capture fixture line, no action required.
+  Filler 053: capture fixture line, no action required.
+  Filler 054: capture fixture line, no action required.
+  Filler 055: capture fixture line, no action required.
+  Filler 056: capture fixture line, no action required.
+  Filler 057: capture fixture line, no action required.
+  Filler 058: capture fixture line, no action required.
+  Filler 059: capture fixture line, no action required.
+
+● OK
+
+✻ Sautéed for 1s
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  agent@example.local | 3 unread
+  Opus 4.8 (1M context) | ctx 5% | $0.32
+  ⏸ manual mode on · ← for agents

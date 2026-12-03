@@ -1,0 +1,11 @@
+ ⚠ 1 MCP server needs authentication · run /mcp
+
+                                                   Ctrl+Y to paste deleted text
+─────────────────────────────────────────────────────────────────────
+❯ run the full unit test suite and the type checker, confirm the build
+  is clean, then summarize any failures with file and line references
+  and hand the result back to the coordinator for triage. Report only
+  verified findings.
+─────────────────────────────────────────────────────────────────────
+  agent@example.local | 0 unread
+  Opus 4.8 | ctx 0% | $0.00

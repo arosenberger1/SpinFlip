@@ -1,0 +1,66 @@
+# CodeQL code scanning for JavaScript and TypeScript: command
+# injection, path traversal and the like matter here, since the server runs
+# tmux, serves files and browses directories.
+#
+# Code scanning is free for public repositories. A private repository needs
+# GitHub Code Security, and CodeQL's licence allows free use only on open-source
+# code. So while this repository is private the job checks that and skips,
+# unless the repository variable CODEQL_ENABLED is set to true (set it once
+# Code Security is enabled).
+name: CodeQL
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '23 4 * * 1' # weekly, for newly published queries
+
+permissions:
+  contents: read
+
+concurrency:
+  group: codeql-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  analyze:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      security-events: write
+      actions: read
+    steps:
+      - name: Is code scanning available?
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CODEQL_ENABLED: ${{ vars.CODEQL_ENABLED }}
+        run: |
+          visibility=$(gh api "repos/$GITHUB_REPOSITORY" --jq .visibility)
+          if [ "$visibility" = public ] || [ "$CODEQL_ENABLED" = true ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice title=CodeQL skipped::This repository is $visibility. Make it public, or enable GitHub Code Security and set the repository variable CODEQL_ENABLED=true."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v5
+        if: steps.gate.outputs.run == 'true'
+
+      - uses: github/codeql-action/init@v4
+        if: steps.gate.outputs.run == 'true'
+        with:
+          languages: javascript-typescript
+          build-mode: none
+          queries: security-and-quality
+          config: |
+            paths-ignore:
+              - web/dist
+              - tests/fixtures
+
+      - uses: github/codeql-action/analyze@v4
+        if: steps.gate.outputs.run == 'true'
+        with:
+          category: /language:javascript-typescript

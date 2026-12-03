@@ -1,0 +1,40 @@
+  Filler 045: capture fixture line, no action required.
+  Filler 046: capture fixture line, no action required.
+  Filler 047: capture fixture line, no action required.
+  Filler 048: capture fixture line, no action required.
+  Filler 049: capture fixture line, no action required.
+  Filler 050: capture fixture line, no action required.
+  Filler 051: capture fixture line, no action required.
+  Filler 052: capture fixture line, no action required.
+  Filler 053: capture fixture line, no action required.
+  Filler 054: capture fixture line, no action required.
+  Filler 055: capture fixture line, no action required.
+  Filler 056: capture fixture line, no action required.
+  Filler 057: capture fixture line, no action required.
+  Filler 058: capture fixture line, no action required.
+  Filler 059: capture fixture line, no action required.
+
+● 1. Starting point — everything begins here.
+  2. First pair; the smallest prime.
+  3. A triangle's worth of sides.
+  4. First composite; a square.
+  5. One hand's fingers.
+  6. First perfect number (1+2+3).
+  7. Days in a week.
+  8. Two cubed.
+  9. Three squared.
+  10. Base of our number system.
+  11. First two-digit prime.
+  12. A dozen; wonderfully divisible.
+  13. Unlucky by reputation only.
+  14. A fortnight's days.
+  15. Triangular number, sum of 1–5.
+  16. Two to the fourth.
+  17. Prime, and famously "random."
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  agent@example.local | 3 unread
+  Opus 4.8 (1M context) | ctx 0% | $0.00
+  ⏸ manual mode on · ← for agents

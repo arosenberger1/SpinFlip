@@ -1,0 +1,21 @@
+
+
+  Cursor Agent
+  v2026.11.22-e9042b2
+  Tip: Type ? in the prompt bar to show in-app hints.
+
+
+  Run the shell command uname -s in the terminal and tell me its output. Use the shell tool.
+
+
+  $ uname -s Waiting for approval...
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ $  uname -s in .
+
+ Run this command?
+ Not in allowlist: uname
+  → Run (once) (y)
+    Add Shell(uname) to allowlist? (tab)
+    Run Everything (shift+tab)
+    Skip & tell the agent what to do instead (esc or n)

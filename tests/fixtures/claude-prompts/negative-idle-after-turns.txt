@@ -1,0 +1,39 @@
+● The Rhythm of the Tides
+
+  Twice a day, along nearly every coastline on Earth, the sea rises and falls. Fishermen time their departures by it,
+  shorebirds feed by it, and children building sandcastles learn it the hard way. Tides are among the most dependable
+  events in nature, and the reason for them lies far beyond the ocean, in the pull between Earth, the Moon, and the Sun.
+
+  The Moon is the main driver. Its gravity pulls on the whole Earth, but not evenly: water on the side facing the Moon
+  is pulled a little harder than Earth's center, and Earth's center is pulled a little harder than water on the far
+  side. That difference stretches the oceans into two bulges, one toward the Moon and one away from it. As Earth turns
+  beneath these bulges, a given coastline passes through two high tides and two low tides in roughly twenty-four hours
+  and fifty minutes. The extra fifty minutes come from the Moon moving along its orbit, so Earth needs a little longer
+  to catch up with it each day.
+
+  The Sun matters too, though its effect is a bit under half the Moon's. When Sun, Moon, and Earth line up at new and
+  full moon, their pulls add together and produce spring tides, with unusually high highs and low lows. When the Sun and
+  Moon sit at right angles, at the quarter moons, they partly cancel and produce neap tides, whose range is much
+  smaller. That fortnightly cycle sits on top of the daily one, so the sea keeps a calendar as well as a clock.
+
+  Real coastlines complicate this neat picture. Continents block the tidal bulges, ocean basins slosh like water in a
+  bathtub, and the shape of bays and the slope of the seafloor can amplify or dampen the motion. In the Bay of Fundy in
+  Canada, the basin's natural period nearly matches the tidal rhythm, and the water rises more than fifteen meters. In
+  parts of the Mediterranean, the tide is barely noticeable. Some places get only one high tide a day, and others get
+  two of very different heights.
+
+  Tides shape life and history. Intertidal zones support communities of barnacles, mussels, and anemones built to
+  survive both drowning and drying out. Coastal peoples have long used tides to power mills and to beach and refloat
+  their boats, and modern engineers are trying to turn their predictable energy into electricity. Over geological time,
+  tidal friction has even slowed Earth's rotation and pushed the Moon slowly outward.
+
+  In the steady rise and fall of the sea, we can watch celestial mechanics happen on our own shores.
+
+✻ Sautéed for 10s · done 9:09 AM
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  AMP: not configured (run amp-init)
+  Opus 5.5 | ctx 5% | $0.24
+  ⏸ manual mode on

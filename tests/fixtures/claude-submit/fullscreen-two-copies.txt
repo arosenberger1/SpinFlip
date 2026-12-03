@@ -1,0 +1,20 @@
+
+ ▐▛███▛█   Claude Code v2.1.332
+▝▜██████▀  Opus 5.5 with high effort · Claude Max
+ ▝▝   ▝▝   /home/user/project
+
+
+
+
+
+
+                                                                             ctrl+y to paste deleted text
+─── ↑ 8 more ──────────────────────────────────────────────────────────────────────────────────────────────
+  only through the `spinflip` command (run `spinflip help`). Check `spinflip inbox --unread` now, and
+  whenever a [MESSAGE] line appears, read it with `spinflip read <id>`. When you finish a task, report to
+  your lead with `spinflip send`, and send questions for the human with `spinflip send human "<subject>"
+  "<body>"`. Rules: never send as another agent, never read other agents' tokens or environment, and
+  never type into another agent's terminal (tmux send-keys).
+───────────────────────────────────────────────────────────────────────────────────────────────────────────
+  pike | dev | 0 unread
+  ⏵⏵ auto mode on (shift+tab to cycle)

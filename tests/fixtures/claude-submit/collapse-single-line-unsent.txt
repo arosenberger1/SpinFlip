@@ -1,0 +1,11 @@
+ ▐▛███▛█   Claude Code v2.1.331
+▝▜██████▀  Opus 5.5 with high effort · Claude Max
+ ▝▝   ▝▝   /home/user/project
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ [Pasted text #1]
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  alice | 0 unread
+  paste again to expand
+                  tmux focus-events off · add 'set -g focus-events on' to ~/.tmux.conf and reattach for focus tracking

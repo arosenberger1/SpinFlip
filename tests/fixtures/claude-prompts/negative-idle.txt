@@ -1,0 +1,13 @@
+ ▐▛███▛█   Claude Code v2.1.331
+▝▜██████▀  Opus 5.5 · Claude Max
+ ▝▝   ▝▝   /…/project
+
+▎ Your Max plan includes $100 a month in API credits to power your apps and agents. Claim them at
+▎ https://clau.de/api-credits
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ Try "edit <filepath> to…"
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  AMP: not configured (run amp-init)                                                                ◐ medium · /effort
+  Opus 5.5 | ctx 0% | $0.00
+  ⏸ manual mode on · ← for agents

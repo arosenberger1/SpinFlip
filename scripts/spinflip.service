@@ -1,0 +1,30 @@
+# systemd user unit for SpinFlip. Template: `scripts/install.sh --service`
+# fills in the @…@ values and installs it as ~/.config/systemd/user/spinflip.service.
+[Unit]
+Description=SpinFlip: local orchestrator for AI coding agents
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=@REPO@
+# Same as `yarn start`, but node runs the server directly, so systemd's stop
+# signal reaches it (yarn would sit in between).
+ExecStart=@NODE@ --import tsx server/index.ts
+Environment=NODE_ENV=production
+# Tag the output, so `journalctl --user -t spinflip` finds it even when Node is
+# a snap (snaps move into their own cgroup, which hides them from `-u spinflip`).
+SyslogIdentifier=spinflip
+# The journal outlives the process, so the login URL is not printed there.
+Environment=SPINFLIP_HIDE_LOGIN_URL=1
+# The PATH of whoever ran install.sh, so provider CLIs and tmux are found.
+Environment="PATH=@PATH@"
+@EXTRA_ENV@
+Restart=on-failure
+RestartSec=3
+# Stop only the server, not the agents' tmux sessions: after a restart they
+# show as "orphaned" (their tokens were in memory) and keep their scrollback
+# until you restart or hibernate them.
+KillMode=process
+
+[Install]
+WantedBy=default.target

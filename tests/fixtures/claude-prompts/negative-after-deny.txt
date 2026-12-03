@@ -1,0 +1,19 @@
+ ▐▛███▛█   Claude Code v2.1.331
+▝▜██████▀  Opus 5.5 · Claude Max
+ ▝▝   ▝▝   /…/project
+
+▎ Your Max plan includes $100 a month in API credits to power your apps and agents. Claim them at
+▎ https://clau.de/api-credits
+
+❯ Create a file named hello.txt containing the word hi. Do nothing else.
+
+● Write(hello.txt)
+  ⎿  Rejected write to hello.txt
+      1 hi
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  AMP: not configured (run amp-init)
+  Opus 5.5 | ctx 5% | $0.15
+  ⏸ manual mode on
