@@ -46,7 +46,7 @@ jobs:
             echo "run=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         if: steps.gate.outputs.run == 'true'
 
       - uses: github/codeql-action/init@v4
